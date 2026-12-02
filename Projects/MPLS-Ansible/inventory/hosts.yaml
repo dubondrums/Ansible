@@ -7,7 +7,7 @@ all:
         ansible_connection: ansible.netcommon.network_cli
         ansible_network_os: ios
         ansible_user: chris
-        ansible_password: cisco123
+        ansible_password: cisco
         ansible_become: yes            
         ansible_become_method: enable  
         ansible_network_cli_ssh_type: paramiko
@@ -15,34 +15,34 @@ all:
         ansible_command_timeout: 120
       hosts:
         P1:
-          ansible_host: 10.10.20.10
+          ansible_host: 10.10.20.75
         P2:
-          ansible_host: 10.10.20.11
+          ansible_host: 10.10.20.76
         P3:
-          ansible_host: 10.10.20.12
+          ansible_host: 10.10.20.77
         PE1:
-          ansible_host: 10.10.20.13
+          ansible_host: 10.10.20.78
         PE2:
-          ansible_host: 10.10.20.14
+          ansible_host: 10.10.20.79
         PE3:
-          ansible_host: 10.10.20.15
+          ansible_host: 10.10.20.80
         PE4:
-          ansible_host: 10.10.20.16
+          ansible_host: 10.10.20.81
         CE1:
-          ansible_host: 10.10.20.17
+          ansible_host: 10.10.20.82
         CE2:
-          ansible_host: 10.10.20.18
+          ansible_host: 10.10.20.83
         CE3:
-          ansible_host: 10.10.20.19
+          ansible_host: 10.10.20.84
         CE4:
-          ansible_host: 10.10.20.20
+          ansible_host: 10.10.20.85
         CE5:
-          ansible_host: 10.10.20.21
+          ansible_host: 10.10.20.86
         CE6:
-          ansible_host: 10.10.20.22
+          ansible_host: 10.10.20.87
         CE7:
-          ansible_host: 10.10.20.23
+          ansible_host: 10.10.20.88
         CE8:
-          ansible_host: 10.10.20.24
+          ansible_host: 10.10.20.89
 
 

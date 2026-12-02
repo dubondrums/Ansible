@@ -6,4 +6,4 @@
     parents: >-
       router ospf {{ item.ospf_process_id }}{{ ' vrf ' ~ item.vrf if item.vrf | default('') | length > 0 else '' }}
   loop: "{{ ospf_configs[inventory_hostname] }}"
-  when: inventory_hostname in ospf_configs
+  when: inventory_hostname in ospf_config
