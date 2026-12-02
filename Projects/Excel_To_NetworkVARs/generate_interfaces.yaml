@@ -7,7 +7,7 @@
   vars:
     excel_path: "{{ playbook_dir }}/interfaces.xlsx"
     interfaces_sheet_name: "Sheet1"  # Must match the exact tab name in interfaces.xlsx
-    vrfs_sheet_name: "vrfs"              # Must match the exact VRF tab name in interfaces.xlsx
+    vrfs_sheet_name: "vrfs"          # Must match the exact VRF tab name in interfaces.xlsx
     output_path: "{{ playbook_dir }}/network_interfaces.yaml"
     vrf_output_path: "{{ playbook_dir }}/vrfs.yaml"
 
