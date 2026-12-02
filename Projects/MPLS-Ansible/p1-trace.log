@@ -1,0 +1,218 @@
+ansible-playbook [core 2.20.2]
+  config file = /home/cwilliams/Ansible/Projects/MPLS-Ansible/ansible.cfg
+  configured module search path = ['/home/cwilliams/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = /usr/lib/python3/dist-packages/ansible
+  ansible collection location = /home/cwilliams/.ansible/collections:/usr/share/ansible/collections
+  executable location = /usr/bin/ansible-playbook
+  python version = 3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0] (/usr/bin/python3)
+  jinja version = 3.1.2
+  pyyaml version = 6.0.1 (with libyaml v0.2.5)
+Using /home/cwilliams/Ansible/Projects/MPLS-Ansible/ansible.cfg as config file
+host_list declined parsing /home/cwilliams/Ansible/Projects/MPLS-Ansible/inventory/hosts.yaml as it did not pass its verify_file() method
+script declined parsing /home/cwilliams/Ansible/Projects/MPLS-Ansible/inventory/hosts.yaml as it did not pass its verify_file() method
+Parsed /home/cwilliams/Ansible/Projects/MPLS-Ansible/inventory/hosts.yaml inventory source with yaml plugin
+Skipping callback 'minimal', as we already have a stdout callback.
+Skipping callback 'oneline', as we already have a stdout callback.
+
+PLAYBOOK: site.yaml ************************************************************
+10 plays in site.yaml
+
+PLAY [Configure Interfaces in Core] ********************************************
+
+TASK [network_interface_config : Enable global IP routing on multilayer switches] ***
+task path: /home/cwilliams/Ansible/Projects/MPLS-Ansible/roles/network_interface_config/tasks/main.yaml:3
+skipping: [P1] => {
+    "changed": false,
+    "false_condition": "site_interfaces[inventory_hostname].global_routing is defined",
+    "skip_reason": "Conditional result was False"
+}
+
+TASK [network_interface_config : Ensure all required interfaces are enabled] ***
+task path: /home/cwilliams/Ansible/Projects/MPLS-Ansible/roles/network_interface_config/tasks/main.yaml:13
+[ERROR]: Task failed: Action failed: timed out
+Origin: /home/cwilliams/Ansible/Projects/MPLS-Ansible/roles/network_interface_config/tasks/main.yaml:13:3
+
+11
+12 # 2. Native module handles 'no shutdown' idempotently
+13 - name: Ensure all required interfaces are enabled
+     ^ column 3
+
+failed: [P1] (item={'name': 'L0', 'description': 'Loopback P1', 'ip_address': '10.255.255.1', 'netmask': '255.255.255.255'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "invocation": {
+        "module_args": {
+            "after": null,
+            "backup": false,
+            "backup_options": null,
+            "before": null,
+            "defaults": false,
+            "diff_against": null,
+            "diff_ignore_lines": null,
+            "intended_config": null,
+            "lines": [
+                "no shutdown"
+            ],
+            "match": "line",
+            "multiline_delimiter": "@",
+            "parents": [
+                "interface L0"
+            ],
+            "replace": "line",
+            "running_config": null,
+            "save_when": "never",
+            "src": null
+        }
+    },
+    "item": {
+        "description": "Loopback P1",
+        "ip_address": "10.255.255.1",
+        "name": "L0",
+        "netmask": "255.255.255.255"
+    },
+    "msg": "timed out"
+}
+failed: [P1] (item={'name': 'G0/1', 'description': 'to P2', 'ip_address': '10.255.0.1', 'netmask': '255.255.255.252'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "invocation": {
+        "module_args": {
+            "after": null,
+            "backup": false,
+            "backup_options": null,
+            "before": null,
+            "defaults": false,
+            "diff_against": null,
+            "diff_ignore_lines": null,
+            "intended_config": null,
+            "lines": [
+                "no shutdown"
+            ],
+            "match": "line",
+            "multiline_delimiter": "@",
+            "parents": [
+                "interface G0/1"
+            ],
+            "replace": "line",
+            "running_config": null,
+            "save_when": "never",
+            "src": null
+        }
+    },
+    "item": {
+        "description": "to P2",
+        "ip_address": "10.255.0.1",
+        "name": "G0/1",
+        "netmask": "255.255.255.252"
+    },
+    "msg": "timed out"
+}
+failed: [P1] (item={'name': 'G0/2', 'description': 'to P3', 'ip_address': '10.255.0.10', 'netmask': '255.255.255.252'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "invocation": {
+        "module_args": {
+            "after": null,
+            "backup": false,
+            "backup_options": null,
+            "before": null,
+            "defaults": false,
+            "diff_against": null,
+            "diff_ignore_lines": null,
+            "intended_config": null,
+            "lines": [
+                "no shutdown"
+            ],
+            "match": "line",
+            "multiline_delimiter": "@",
+            "parents": [
+                "interface G0/2"
+            ],
+            "replace": "line",
+            "running_config": null,
+            "save_when": "never",
+            "src": null
+        }
+    },
+    "item": {
+        "description": "to P3",
+        "ip_address": "10.255.0.10",
+        "name": "G0/2",
+        "netmask": "255.255.255.252"
+    },
+    "msg": "timed out"
+}
+failed: [P1] (item={'name': 'G0/3', 'description': 'to PE1', 'ip_address': '10.255.0.13', 'netmask': '255.255.255.252'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "invocation": {
+        "module_args": {
+            "after": null,
+            "backup": false,
+            "backup_options": null,
+            "before": null,
+            "defaults": false,
+            "diff_against": null,
+            "diff_ignore_lines": null,
+            "intended_config": null,
+            "lines": [
+                "no shutdown"
+            ],
+            "match": "line",
+            "multiline_delimiter": "@",
+            "parents": [
+                "interface G0/3"
+            ],
+            "replace": "line",
+            "running_config": null,
+            "save_when": "never",
+            "src": null
+        }
+    },
+    "item": {
+        "description": "to PE1",
+        "ip_address": "10.255.0.13",
+        "name": "G0/3",
+        "netmask": "255.255.255.252"
+    },
+    "msg": "timed out"
+}
+failed: [P1] (item={'name': 'G0/4', 'description': 'to PE2', 'ip_address': '10.255.0.17', 'netmask': '255.255.255.252'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "invocation": {
+        "module_args": {
+            "after": null,
+            "backup": false,
+            "backup_options": null,
+            "before": null,
+            "defaults": false,
+            "diff_against": null,
+            "diff_ignore_lines": null,
+            "intended_config": null,
+            "lines": [
+                "no shutdown"
+            ],
+            "match": "line",
+            "multiline_delimiter": "@",
+            "parents": [
+                "interface G0/4"
+            ],
+            "replace": "line",
+            "running_config": null,
+            "save_when": "never",
+            "src": null
+        }
+    },
+    "item": {
+        "description": "to PE2",
+        "ip_address": "10.255.0.17",
+        "name": "G0/4",
+        "netmask": "255.255.255.252"
+    },
+    "msg": "timed out"
+}
+
+PLAY RECAP *********************************************************************
+P1                         : ok=0    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
+
